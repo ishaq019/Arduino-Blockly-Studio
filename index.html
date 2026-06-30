@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+ <meta
+  http-equiv="Content-Security-Policy"
+  content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://static.blockly.com; connect-src 'self' https://static.blockly.com; media-src 'self' data: blob: https://static.blockly.com;"
+/>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arduino Builder</title>
+</head>
+
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div>
+        <h1>Arduino Code Builder</h1>
+        <p>Electron + Vite + Blockly</p>
+      </div>
+
+      <div class="header-status">
+        <span id="connectionStatus">Not connected</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls-panel">
+        <h2>Board Settings</h2>
+
+        <div class="form-group">
+          <label for="boardSelect">Board</label>
+         <select id="boardSelect">
+            <option value="arduino:avr:nano:cpu=atmega328old">
+              Arduino Nano - ATmega328P Old Bootloader
+            </option>
+
+            <option value="arduino:avr:nano">
+              Arduino Nano - ATmega328P New Bootloader
+            </option>
+
+            <option value="arduino:avr:uno">
+              Arduino Uno
+            </option>
+
+            <option value="arduino:avr:mega">
+              Arduino Mega
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="portSelect">COM Port</label>
+          <select id="portSelect">
+            <option value="">Click Refresh Ports</option>
+          </select>
+        </div>
+
+        <button id="refreshPortsBtn">Refresh Ports</button>
+
+        <hr />
+
+        <h2>Actions</h2>
+
+        <div class="button-group">
+          <button id="generateCodeBtn">Generate Code</button>
+          <button id="saveCodeBtn">Save Code</button>
+          <button id="compileCodeBtn">Compile Code</button>
+          <button id="uploadCodeBtn">Upload Code</button>
+        </div>
+      </section>
+
+      <section class="panel blockly-panel">
+        <h2>Blockly Workspace</h2>
+        <div id="blocklyDiv"></div>
+      </section>
+
+      <section class="panel preview-panel">
+        <h2>Arduino Code Preview</h2>
+        <pre id="codePreview">// Generated Arduino code will appear here...</pre>
+      </section>
+
+      <section class="panel status-panel">
+        <h2>Status</h2>
+        <div id="statusBox">App loaded. Waiting for user action.</div>
+      </section>
+    </main>
+  </div>
+
+<script type="module" src="/src/app.js"></script>
+</body>
+</html>
